@@ -18,7 +18,7 @@ Open [localhost](http://localhost:8000). For static deployment, set the publish 
 2. Select **Run prediction**. Inspect the ranking of all seven uncalibrated model scores.
 3. Select **Explore sensitivity**. Each of 49 tiles is replaced with the image mean in a separate forward pass. Orange shows where masking reduced the leading score. Blue shows where masking increased it. The colors scale independently per image. Use the slider to reveal the original.
 4. Clear the image and results to discard the in-memory sample. The app has no image upload endpoint, persistent browser storage or analytics. Navigating between pages retains the current selection until cleared or reloaded.
-5. **Model arena**, **Dataset** and **Research** present historical comparisons, HAM10000 class frequencies and the original research workflow. The six benchmark networks are reference results only. The research links open external notebooks.
+5. **Model arena**, **Dataset** and **Research** present historical comparisons, HAM10000 class frequencies and the original research workflow. The six benchmark networks are reference results only. The Research page links to the [DermaLens EDA notebook](notebooks/EDA.ipynb), benchmark figures and local occlusion code.
 
 ## Live model
 
