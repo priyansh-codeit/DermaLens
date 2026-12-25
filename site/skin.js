@@ -1,5 +1,10 @@
 try{if(location.hash=="#poster")throw Error("Poster");
-const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,5,-5,.1,100),renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),alpha:true,antialias:true});
+const canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true});
+if(!gl)throw Error('Use the static preview without hardware acceleration');
+const debug=gl.getExtension('WEBGL_debug_renderer_info');
+if(debug && /swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)))throw Error('Software rendering');
+const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-8,8,5,-5,.1,100),renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
 cam.position.z=24;
 let group=new T.Group();scene.add(group);
 let seed=22,R=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -31,8 +36,8 @@ let p=[];for(let i=0;i<70;i++)p.push([x+1.75+.22*sin(i*.52),-2.65+i*.012+.15*cos
 for(let i=0;i<54;i++){let x=R()*28-14,z=-R()*8,y=wave(x,z),h=.45+R()*1.1;tube([[x,y-.08,z],[x-.21,y+h*.6,z],[x-.65,y+h,z-.22]],.026,0x521e20)}
 let px=0,py=0,split=0;
 onpointermove=e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5};
-function resize(){let w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.right=5*w/h;cam.left=-cam.right;cam.updateProjectionMatrix()}
+function resize(){let w=innerWidth,h=innerHeight;renderer.setPixelRatio(Math.min(1,Math.sqrt(1500000/(w*h))));renderer.setSize(w,h,false);cam.right=5*w/h;cam.left=-cam.right;cam.updateProjectionMatrix()}
 resize();addEventListener('resize',resize);
 function draw(t){let mobile=innerWidth<700;group.rotation.set(.28+.075*sin(t)+py*.12,.11*cos(t)+px*.26,.39+.035*sin(t),'ZXY');group.position.set(.4*sin(t),mobile?-2.5:-1.25+.17*cos(t),0);renderer.render(scene,cam);document.getElementById("fallback").hidden=true}
 let raf; function frame(){cancelAnimationFrame(raf);if(!document.querySelector('main').hidden)return;draw(performance.now()/2200);if(!paused)raf=requestAnimationFrame(frame)}
-window.draw=draw;window.frame=frame;frame()}catch(e){pause.hidden=true} 
+window.draw=draw;window.frame=frame;frame()}catch(e){pause.hidden=true;document.querySelector('canvas').hidden=true} 
