@@ -1,4 +1,4 @@
-const names=['Overview','Analysis lab','Sensitivity','Model arena','Dataset','Research'],main=document.querySelector('main'),nav=document.querySelector('nav'),src='https://github.com/Defcon27/Skin-Cancer-Classification-using-Transfer-Learning',foot='<div class="caption">Research only · No medical diagnosis &nbsp; / &nbsp; <a href="'+src+'">Original research by Hemanth & Pavithra Kollipara →</a></div>';
+const names=['Overview','Analysis lab','Sensitivity','Model arena','Dataset','Research'],main=document.querySelector('main'),nav=document.querySelector('nav'),src='https://github.com/Defcon27/Skin-Cancer-Classification-using-Transfer-Learning',foot='<div class="caption">Research only · No medical diagnosis</div>';
 nav.innerHTML=names.map((n,i)=>'<button onclick="go('+i+')">'+n+'</button>').join('');
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,active=-1;
 const pause=document.querySelector('#pause');function sync(){pause.textContent=paused?'▷  Play motion':'Ⅱ  Pause motion'}sync();
