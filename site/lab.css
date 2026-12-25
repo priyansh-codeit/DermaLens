@@ -1,0 +1,11 @@
+#drop .cta{background:#ffbd99;color:#38151f}
+#drop small{text-align:center;line-height:1.6}
+.empty{padding:65px 12px;border:1px dashed #ffe3d199;border-radius:12px;width:100%;text-align:center}
+.scan{position:relative;max-width:100%;line-height:0}
+.scan img{max-width:100%;max-height:44vh;border-radius:10px}
+#tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);opacity:.75;overflow:hidden;border-radius:10px}
+.score{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:6px;margin:12px 0}
+.score .track{grid-column:1/-1}
+.score .bar{height:6px;background:#942f45}
+.notice{background:#f6e2d3;border-left:3px solid #922e38;padding:12px 18px;max-width:none;font-size:14px;opacity:1}
+#status:empty{display:none}

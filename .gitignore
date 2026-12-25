@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.zip
+*.npz
+DermaMNIST/
+.DS_Store

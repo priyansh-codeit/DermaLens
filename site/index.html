@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DermaLens • PY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#341923;background:#faf5ef}canvas,#back,#screen{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}#back{background:radial-gradient(ellipse at 80% 26%,#903942,#33131f 57%,#1c0d16)}#screen{background:linear-gradient(105deg,#200c18ed,#200c18ad 31%,transparent 66%),linear-gradient(0deg,#1b081a9c,transparent 19%)}header,footer,.flex,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}header,footer,article,main{position:relative}header{padding:24px 5vw;border-bottom:1px solid #88586436}button,a{font:inherit;cursor:pointer;color:inherit}button{border:0;background:none;padding:0}nav button{font-size:14px;opacity:.72;padding:10px 5px;border-bottom:2px solid transparent}nav button[aria-current=true]{opacity:1;border-color:#ee8d70}#brand{font:bold 23px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:9px}#brand:before{content:'';width:31px;height:31px;background:repeating-radial-gradient(ellipse at 65% 40%,#ffaf90 0 2px,transparent 3px 5px);border-radius:50%}header span{border:1px solid #bd887a80;border-radius:50%;padding:11px;font-size:13px}body.home{color:#fff5e9;background:#281022}body:not(.home) #scene,body:not(.home) article,body:not(.home) footer{display:none}.home header{background:linear-gradient(#210e17ad,transparent);border-color:#ffffff30}article{margin:10vh 6vw 0;max-width:620px}small,label{font:12px monospace;letter-spacing:1.6px;text-transform:uppercase;color:#a54838}.home small{color:#ffbc9f}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(48px,7.7vw,130px)/.96 Georgia;letter-spacing:-.057em;margin:20px 0}i{color:#ffb296}p{line-height:1.55;opacity:.8;max-width:56ch}article p{max-width:355px;font-size:17px}.actions{justify-content:start;margin-top:28px;flex-wrap:wrap}.cta,.second{border-radius:60px;padding:16px 23px;font-size:15px;background:#893244;color:white;text-decoration:none;display:inline-block}.home .cta{background:#ffbb98;color:#33121d}.second{background:transparent;border:1px solid #ffffff70;color:inherit}.cta:hover,.second:hover{filter:brightness(1.15)}footer{position:fixed;bottom:4%;left:5%;right:5%;font:12px monospace;text-transform:uppercase;letter-spacing:1.4px}footer button{border:1px solid #ffffff90;padding:12px 18px;border-radius:40px}main{max-width:1300px;padding:6vh 6vw 40px;margin:auto}h2{font-size:clamp(44px,5.2vw,82px);margin:12px 0 16px}h3{font:32px Georgia;letter-spacing:-1px;margin:14px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-top:32px;align-items:center}.panel,figure{margin:0;padding:28px;background:#f1e5dc;border-radius:22px}figure{background:#391923;color:#ffe7d2;display:grid;place-items:center;gap:16px}figure small{color:#ffb190}.image{width:min(100%,36vh);aspect-ratio:1;position:relative;overflow:hidden;border-radius:12px}.image img{position:absolute;top:-9.4%;left:-3%;width:374%;height:auto}.image .overlay{left:-271.37%}input{width:100%;accent-color:#b34a47}figure input{accent-color:#ffac80}.row{display:grid;grid-template-columns:170px 1fr 80px;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 0;border-bottom:1px solid #84333020;font-size:15px}.row b{text-align:right;font-family:monospace}.track{background:#e5d5cd;border-radius:8px}.bar{height:12px;border-radius:8px;background:#c87c67}.row:first-child .bar{background:#842c46}.tabs{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}.tabs button{border:1px solid #b39991;border-radius:32px;padding:10px 18px;font-size:14px}.tabs .on{background:#391923;color:#fff}.caption{font-size:13px;margin-top:20px;line-height:1.6}.ring{width:min(29vh,255px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.ring div{width:74%;height:74%;border-radius:50%;background:#391923;display:grid;place-content:center;text-align:center;font:44px Georgia}.ring small{font-size:10px}.key{display:flex;gap:12px;padding:10px 0;align-items:center;width:100%;text-align:left}.key b{margin-left:auto}.key span{width:14px;height:14px;border-radius:100%}.key:hover{text-decoration:underline}.step{font:22px Georgia;display:block;padding:16px 20px;border:1px solid #fdc4aa6b;border-radius:12px;width:100%;text-align:left}.step.on{background:#ffbd9b;color:#38151f}a:hover,button:hover{text-decoration:underline}button:focus-visible{outline:3px solid #dc7756}
+@media(max-width:850px){header{flex-wrap:wrap;padding:12px 5vw;gap:7px}nav{order:3;width:100%;overflow:auto;gap:12px}nav button{font-size:13px;white-space:nowrap}section{grid-template-columns:1fr}.row{grid-template-columns:120px 1fr 56px;gap:6px;font-size:12px}.panel,figure{padding:20px}article{margin-top:6vh;margin-right:5vw}article p{font-size:14px;max-width:295px}footer{font-size:10px;letter-spacing:0}#screen{background:linear-gradient(#210b18e6,#210b18aa 45%,transparent 88%)}.actions{gap:8px;margin-top:18px}.cta,.second{font-size:13px;padding:13px 16px}h1{font-size:clamp(46px,13vw,74px)}main{padding-top:32px}small{font-size:10px}.home{min-height:720px}footer{position:absolute;top:max(650px,92vh);bottom:auto}}
+@media(max-height:650px) and (min-width:851px){article{margin-top:4vh}h1{font-size:12vh}footer{position:relative;margin-top:30px;width:90%}}
+main:has(#bench){padding-top:4vh;max-width:1500px}
+main:has(#bench) h2{font-size:clamp(44px,5vw,68px)}
+#bench{display:grid;grid-template-columns:1.95fr 1fr;gap:20px;margin-top:25px}
+#board,#details{border-radius:20px;padding:25px;min-width:0}
+#board{background:#fffdf9;border:1px solid #e5d9ce}
+#bench h3{margin:0;font:600 18px Arial;letter-spacing:-.5px}
+#bench .tabs{margin:0;padding:4px;background:#f3ede7;gap:2px;border-radius:40px}
+#bench .tabs button{font-size:13px;border:none;padding:9px 14px}
+#bench .tabs .on{background:#592137}
+#bench .band{display:grid;grid-template-columns:26px minmax(144px,1fr) 1.2fr 60px 50px;align-items:center;gap:9px;width:100%;padding:18px 10px;border-bottom:1px solid #eee5dd;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+#bench .head{font:10px monospace;letter-spacing:.7px;text-transform:uppercase;color:#755d61;padding-bottom:12px}
+.band>*:nth-last-child(-n+2){text-align:right}
+.band em{font:12px monospace;color:#967779}
+#bench button.band:hover{background:#fbf3eb;text-decoration:none}
+#bench button.band[aria-pressed=true]{background:#f8e7de;border-radius:9px;box-shadow:inset 3px 0 #962f46;font-weight:bold}
+.band .track{height:7px;background:#f0e7df}
+.band .bar{height:100%;background:#b35a52}
+.band[aria-pressed=true] .bar{background:#751f3b}
+.band:last-child .bar{background:#a39190}
+#details{background:radial-gradient(ellipse at 115% 0%,#813747,transparent 65%),#331522;color:#fff6eb;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#details small{color:#ffc5a1;font-size:11px}
+#details h3{font:28px Georgia;margin-top:10px}
+#details svg{width:100%;height:150px;display:block}
+#details .flex{padding:12px 0;border-block:1px solid #ffffff29;font-size:14px}
+#details p,#board p{font-size:13px;max-width:none;margin:0}
+#board p{margin-top:16px}
+#details b{color:#ffbd99}
+@media(max-width:1120px){#bench{grid-template-columns:1fr}#details{display:grid;grid-template-columns:1fr 1fr;align-items:center}#details svg{grid-row:1/4;grid-column:1}}
+@media(max-width:670px){#bench .band{grid-template-columns:18px 1fr 54px 43px;font-size:12px;gap:5px;padding:12px 6px}#bench .track{grid-column:2/5;grid-row:2;height:4px}#bench .head span:nth-child(3){display:none}#board{padding:14px 9px}#board>.flex{flex-wrap:wrap;padding:0 6px}#details{display:flex;align-items:stretch}#bench .tabs button{padding:8px 12px}#board p{padding:0 6px}}
+</style><link rel="stylesheet" href="lab.css">
+<div id="scene"><div id="back"></div><img id="fallback" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten" src="poster.jpg"><canvas></canvas><div id="screen"></div></div>
+<header><button id="brand" onclick="go(0)">DermaLens</button><nav></nav><span>PY</span></header>
+<article><small>01 / 06 &nbsp; • &nbsp; Dermoscopy atlas</small><h1>Beneath<br><i>the surface.</i></h1><p>Analyze dermoscopic images in your browser, explore model sensitivity and compare six published benchmarks.</p><div class="actions"><button class="cta" onclick="go(1)">Open analysis lab &nbsp; →</button><button class="second" onclick="go(3)">Compare models</button></div></article>
+<footer>Priyansh Yadav &nbsp; / &nbsp; Research demo<button id="pause">Ⅱ &nbsp; Pause motion</button></footer>
+<main hidden></main>
+<script src="three.js"></script>
+<script src="weights.js"></script>
+<script src="predict.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script>
+<script src="skin.js"></script>
+</html>
