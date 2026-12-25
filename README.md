@@ -48,6 +48,20 @@ The model was fitted from a 7,007-image training split. Early stopping reserved 
 
 These are image-level validation metrics. There was no independent clinical, patient-level, external or hidden-test evaluation. Different photographs of the same lesion could span splits. The classifier cannot verify that the input is dermoscopy. Unrelated photos, devices, skin tones and acquisition conditions outside the training distribution can produce misleading scores. Browser resampling can vary. The original study’s reported 90.08% accuracy belongs to a separate model and protocol.
 
+## Published results and architecture
+
+Both figures come from [Kollipara and Kollipara’s transfer learning study](https://github.com/Defcon27/Skin-Cancer-Classification-using-Transfer-Learning). DermaLens runs a separate MLP ensemble whose validation results appear above.
+
+### Accuracy and F1 score
+
+![Bar chart comparing accuracy and F1 scores across six study models](docs/results.webp)
+
+Modified Inception-ResNetV2 led the study with 90.08% accuracy and an F1 score of 89%. The chart rounds both metrics to whole percentages.
+
+### Modified Inception-ResNetV2
+
+![Architecture diagram showing a dermoscopic image passing through the network to seven output classes](docs/architecture.webp)
+
 ## Reproduce
 
 Download [DermaMNIST.zip from the pinned teaching dataset](https://github.com/MedCraft-ShanghaiTech/dermamnist-practice/blob/de367b18dddb4ce69a59adf8aa556bb53f391488/DermaMNIST.zip). Keep the archive outside the public site. The training script checks SHA-256 before loading the training and validation PNGs. Hidden test labels are unavailable.
@@ -65,5 +79,5 @@ The training command regenerates site/weights.js and metrics.json. Floating poin
 ## Sources and terms
 
 - Original benchmark and notebook links from [Hemanth Kollipara and Pavithra Kollipara](https://github.com/Defcon27/Skin-Cancer-Classification-using-Transfer-Learning). Their notebooks and weights are not redistributed here.
-- [MedMNIST v2](https://medmnist.com/) by Yang et al., DermaMNIST, based on [HAM10000](https://doi.org/10.7910/DVN/DBW86T) by Tschandl, Rosendahl and Kittler. Training used the PNG teaching distribution linked above. DermaMNIST is marked [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This project is for noncommercial research and education. No patient images are bundled.
+- [MedMNIST v2](https://medmnist.com/) by Yang et al., DermaMNIST, based on [HAM10000](https://doi.org/10.7910/DVN/DBW86T) by Tschandl, Rosendahl and Kittler. Training used the PNG teaching distribution linked above. DermaMNIST is marked [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This project is for noncommercial research and education. The training dataset is excluded from the repository.
 - Three.js retains its MIT license in site/three.js.
