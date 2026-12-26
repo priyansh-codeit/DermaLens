@@ -74,6 +74,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python train.py /path/to/DermaMNIST.zip
 node test.cjs
 ```
 
+On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`, then set `$env:OPENBLAS_NUM_THREADS = '1'` and `$env:OMP_NUM_THREADS = '1'` before running `python train.py` with the archive path.
+
 The training command regenerates site/weights.js and metrics.json. Floating point differences can alter the fitted model. The inference smoke test uses synthetic inputs and needs only Node.js. The supplied browser implementation was compared with the Python ensemble on twelve validation arrays. The maximum absolute score difference was below 0.000001.
 
 ## Sources and terms
